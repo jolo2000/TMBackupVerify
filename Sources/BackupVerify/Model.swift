@@ -1,0 +1,126 @@
+import AppKit
+import BackupCore
+import UserNotifications
+
+@MainActor
+final class Model: ObservableObject {
+    static let maxDays = 3
+
+    @Published var destinations: [Destination] = []
+    @Published var problem: String?
+    @Published var report: RestoreCheck.Report?
+    @Published var checking = false
+    @Published var checkMessage: String?
+    @Published var progress = ""
+    private var check: Task<RestoreCheck.Report, Error>?
+    private var warned = false
+
+    var needsAttention: Bool {
+        problem != nil || destinations.isEmpty || report?.failed.isEmpty == false
+            || !destinations.contains { isFresh($0) }
+    }
+
+    init() {
+        refresh()
+        // Jede Stunde neu prüfen.
+        Timer.scheduledTimer(withTimeInterval: 3600, repeats: true) { [weak self] _ in
+            Task { @MainActor in self?.refresh() }
+        }
+    }
+
+    func health(_ destination: Destination) -> Health {
+        Health.of(lastBackup: destination.lastBackup, now: Date(), maxDays: Self.maxDays)
+    }
+
+    private func isFresh(_ destination: Destination) -> Bool {
+        if case .ok = health(destination) { return true }
+        return false
+    }
+
+    /// Liest nur die Einstellungsdatei und spricht nicht mit der Backup-Platte.
+    func refresh() {
+        do {
+            let data = try Data(contentsOf: URL(fileURLWithPath: TimeMachinePreferences.path))
+            destinations = try TimeMachinePreferences.destinations(from: data)
+            problem = nil
+        } catch {
+            destinations = []
+            problem = "Time-Machine-Status nicht lesbar. Gib der App vollen Festplattenzugriff und starte sie neu."
+        }
+        warnIfNeeded()
+    }
+
+    private func warnIfNeeded() {
+        // Benachrichtigungen funktionieren nur aus einem .app-Paket heraus.
+        guard Bundle.main.bundleIdentifier != nil else { return }
+        guard needsAttention else { warned = false; return }
+        guard !warned else { return }
+        warned = true
+        let text = problem ?? "Seit mehr als \(Self.maxDays) Tagen kein erfolgreiches Backup."
+        Task {
+            let center = UNUserNotificationCenter.current()
+            guard (try? await center.requestAuthorization(options: [.alert, .sound])) == true else { return }
+            let content = UNMutableNotificationContent()
+            content.title = "Backup prüfen"
+            content.body = text
+            try? await center.add(UNNotificationRequest(identifier: "stale", content: content, trigger: nil))
+        }
+    }
+
+    func openPrivacySettings() {
+        let url = "x-apple.systempreferences:com.apple.preference.security?Privacy_AllFiles"
+        NSWorkspace.shared.open(URL(string: url)!)
+    }
+
+    /// Der Nutzer wählt nur den Ordner auf dem Mac, den Backup-Stand sucht die App.
+    func startRestoreCheck() {
+        guard let folder = chooseFolder() else { return }
+        checking = true
+        report = nil
+        checkMessage = nil
+        progress = "Suche den neuesten Backup-Stand …"
+        let status: @Sendable (String) -> Void = { text in
+            Task { @MainActor [weak self] in self?.show(text) }
+        }
+        let task = Task.detached { () throws -> RestoreCheck.Report in
+            let snapshot = try LatestBackup.mount()
+            guard let backup = LatestBackup.locate(folder, in: snapshot) else {
+                throw LatestBackup.Failure(message: "Der Ordner ist im neuesten Backup nicht zu finden.")
+            }
+            status("Wähle Dateien aus …")
+            return RestoreCheck.run(backup: backup, original: folder) { done, total, path in
+                let name = (path as NSString).lastPathComponent
+                status("Datei \(done) von höchstens \(total): \(name)")
+            }
+        }
+        check = task
+        Task {
+            do {
+                report = try await task.value
+            } catch {
+                checkMessage = error.localizedDescription
+            }
+            checking = false
+        }
+    }
+
+    private func show(_ text: String) {
+        progress = text
+    }
+
+    /// Wirkt nach der gerade laufenden Datei.
+    func cancelRestoreCheck() {
+        check?.cancel()
+        progress = "Wird abgebrochen …"
+    }
+
+    private func chooseFolder() -> URL? {
+        NSApp.activate(ignoringOtherApps: true)
+        let panel = NSOpenPanel()
+        panel.message = "Welchen Ordner auf deinem Mac soll der Test prüfen?"
+        panel.directoryURL = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first
+        panel.canChooseDirectories = true
+        panel.canChooseFiles = false
+        return panel.runModal() == .OK ? panel.url : nil
+    }
+}

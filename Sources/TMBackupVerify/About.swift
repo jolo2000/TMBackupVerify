@@ -18,7 +18,7 @@ struct AboutView: View {
     var body: some View {
         VStack(spacing: 10) {
             Image(nsImage: NSApp.applicationIconImage).resizable().frame(width: 96, height: 96)
-            Text(verbatim: "BackupVerify").font(.title.bold())
+            Text(verbatim: "TMBackupVerify").font(.title.bold())
             Text("Version \(info("CFBundleShortVersionString")) (\(info("CFBundleVersion")))")
                 .textSelection(.enabled)
             Text(info("NSHumanReadableCopyright")).font(.callout).foregroundStyle(.secondary)

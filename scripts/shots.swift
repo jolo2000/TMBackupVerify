@@ -33,7 +33,7 @@ struct Shots {
             model.problem = nil
             model.destinations = destination.map { [$0] } ?? []
             configure(model)
-            save(MenuView(model: model), title: "BackupVerify", to: "\(out)/\(name).png")
+            save(MenuView(model: model), title: "TMBackupVerify", to: "\(out)/\(name).png")
         }
         let today = Destination(name: "Backup Disk", lastBackup: Date(), usesAFP: false)
 
@@ -55,6 +55,6 @@ struct Shots {
             $0.problem = "Cannot read the Time Machine status. Give the app Full Disk Access and restart it."
         }
         save(SettingsView(), title: "Settings", to: "\(out)/settings.png")
-        save(AboutView(), title: "About BackupVerify", to: "\(out)/about.png")
+        save(AboutView(), title: "About TMBackupVerify", to: "\(out)/about.png")
     }
 }

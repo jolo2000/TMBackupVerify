@@ -6,7 +6,7 @@ import BackupCore
 final class Updater: ObservableObject {
     static let shared = Updater()
 
-    private static let latest = URL(string: "https://api.github.com/repos/jolo2000/backup-verify/releases/latest")!
+    private static let latest = URL(string: "https://api.github.com/repos/jolo2000/TimemachineTMBackupVerify/releases/latest")!
 
     @Published var status = ""
     @Published var checking = false

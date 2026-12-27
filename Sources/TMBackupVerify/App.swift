@@ -2,7 +2,7 @@ import BackupCore
 import SwiftUI
 
 @main
-struct BackupVerifyApp: App {
+struct TMBackupVerifyApp: App {
     @NSApplicationDelegateAdaptor(AppDelegate.self) private var delegate
 
     var body: some Scene {
@@ -44,6 +44,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     private func showWindow() {
-        Windows.show("main", title: "BackupVerify", MenuView(model: model))
+        Windows.show("main", title: "TMBackupVerify", MenuView(model: model))
     }
 }

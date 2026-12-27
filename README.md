@@ -1,26 +1,26 @@
-<img src="docs/icon.png" width="128" alt="BackupVerify icon">
+<img src="docs/icon.png" width="128" alt="TMBackupVerify icon">
 
-# BackupVerify
+# TMBackupVerify
 
 **Check your backups for Time Machine.** Know before your backup is missing.
 
-BackupVerify is a small Mac app that keeps an eye on **Time Machine**. It shows how old your last backup is and tests with a sample whether files can be read back from it. Nothing about your files ever leaves your Mac. A learning project.
+TMBackupVerify is a small Mac app that keeps an eye on **Time Machine**. It shows how old your last backup is and tests with a sample whether files can be read back from it. Nothing about your files ever leaves your Mac. A learning project.
 
 **Explainer video** (under a minute)
 
 https://github.com/user-attachments/assets/8d1bb6dd-c850-455c-9d56-f59215cf5f8c
 
-Also on the [video page](https://jolo2000.github.io/backup-verify/).
+Also on the [video page](https://jolo2000.github.io/TimemachineTMBackupVerify/).
 
 ![Test result, example data](docs/result.png)
 
 ## Download
 
-**[Download BackupVerify-0.1.dmg](https://github.com/jolo2000/backup-verify/releases/latest/download/BackupVerify-0.1.dmg)** (macOS 14 or later, Apple Silicon and Intel)
+**[Download TMBackupVerify-0.1.dmg](https://github.com/jolo2000/TimemachineTMBackupVerify/releases/latest/download/TMBackupVerify-0.1.dmg)** (macOS 14 or later, Apple Silicon and Intel)
 
-1. Open the DMG and drag BackupVerify into **Applications**.
+1. Open the DMG and drag TMBackupVerify into **Applications**.
 2. Start the app. macOS blocks it at first because it is **not notarized by Apple**.
-3. Go to System Settings → Privacy & Security and click **Open Anyway** next to BackupVerify. (On macOS 14: right-click the app → Open.)
+3. Go to System Settings → Privacy & Security and click **Open Anyway** next to TMBackupVerify. (On macOS 14: right-click the app → Open.)
 4. Grant Full Disk Access (see below) and restart the app.
 
 After an update you may have to grant Full Disk Access again.
@@ -49,7 +49,7 @@ Requirements: macOS 14 or later and Xcode.
 ```
 
 ```bash
-open build/BackupVerify.app
+open build/TMBackupVerify.app
 ```
 
 On first launch the app needs **Full Disk Access**: System Settings → Privacy & Security → Full Disk Access. Restart it afterwards.
@@ -75,7 +75,7 @@ The app is not notarized. Without an Apple developer certificate it is only sign
 2. `Sources/BackupCore/RestoreCheck.swift`: choose and compare files
 3. `Sources/BackupCore/LatestBackup.swift`: call `tmutil`, find the folder in the backup
 4. `Tests/`: shows what the logic guarantees (`swift test`)
-5. `Sources/BackupVerify/`: the SwiftUI interface
+5. `Sources/TMBackupVerify/`: the SwiftUI interface
 
 `./scripts/make-video.sh` creates the images and the video (needs ffmpeg and Python with Pillow; the video also needs [Kokoro](https://github.com/thewh1teagle/kokoro-onnx), see `scripts/video.py`).
 
@@ -87,3 +87,5 @@ The app is not notarized. Without an Apple developer certificate it is only sign
 ## License
 
 [MIT](LICENSE). Images and video show example data.
+
+Time Machine is a trademark of Apple Inc. This project is not affiliated with Apple.

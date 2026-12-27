@@ -6,7 +6,7 @@ struct SplashView: View {
     var body: some View {
         VStack(spacing: 12) {
             Image(nsImage: NSApp.applicationIconImage).resizable().frame(width: 128, height: 128)
-            Text(verbatim: "BackupVerify").font(.largeTitle.bold())
+            Text(verbatim: "TMBackupVerify").font(.largeTitle.bold())
             Text(tr("Prüft deine Backups", "Checks your backups")).foregroundStyle(.secondary)
             Text("Version \(Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "–")")
                 .font(.caption).foregroundStyle(.secondary)

@@ -24,8 +24,8 @@ enum Windows {
         open[id]?.makeKeyAndOrderFront(nil)
     }
 
-    static func about() { show("about", title: tr("Über BackupVerify", "About BackupVerify"), AboutView()) }
-    static func help() { show("help", title: tr("BackupVerify Hilfe", "BackupVerify Help"), HelpView()) }
+    static func about() { show("about", title: tr("Über TMBackupVerify", "About TMBackupVerify"), AboutView()) }
+    static func help() { show("help", title: tr("TMBackupVerify Hilfe", "TMBackupVerify Help"), HelpView()) }
     static func settings() { show("settings", title: tr("Einstellungen", "Settings"), SettingsView()) }
 
     static func showSplash(then next: @escaping @MainActor () -> Void) {

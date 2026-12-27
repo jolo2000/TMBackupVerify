@@ -7,7 +7,7 @@ struct MenuView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
-            Text("BackupVerify").font(.headline)
+            Text("TMBackupVerify").font(.headline)
 
             if let problem = model.problem {
                 Text(problem).foregroundStyle(.red)

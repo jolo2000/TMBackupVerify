@@ -14,7 +14,7 @@ W, H, BACK = 1920, 1080, (22, 26, 38)
 
 # (image, heading, caption, narration)
 SCENES = [
-    ("title", "", "", "Meet Backup Verify. It tells you before a backup goes missing."),
+    ("title", "", "", "Meet TM Backup Verify. It tells you before a backup goes missing."),
     ("ok", "Everything at a glance", "Destination and age of the last backup",
      "It shows where Time Machine backs up to, and how old your last backup is."),
     ("stale", "Warns about old backups", "Older than 3 days: warning triangle and notification",
@@ -27,7 +27,7 @@ SCENES = [
      "Every file is compared with the original. It is a sample, not a guarantee for the whole backup."),
     ("access", "Set up once", "Full Disk Access under Privacy & Security",
      "To read your backup, the app needs Full Disk Access once. Nothing about your files ever leaves your Mac."),
-    ("end", "", "", "Backup Verify is a learning project, open source under the M I T license."),
+    ("end", "", "", "TM Backup Verify is a learning project, open source under the M I T license."),
 ]
 def font(size, bold=False):
     f = ImageFont.truetype("/System/Library/Fonts/SFNS.ttf", size)
@@ -43,7 +43,7 @@ def frame(name, title, caption):
     if name in ("title", "end"):
         icon = Image.open("docs/icon.png").convert("RGBA").resize((380, 380))
         img.paste(icon, ((W - 380) // 2, 180), icon)
-        text(draw, 650, "BackupVerify", 110, True)
+        text(draw, 650, "TMBackupVerify", 110, True)
         if name == "title":
             text(draw, 770, "Backup checks for Time Machine", 48, color=(190, 200, 215))
         else:

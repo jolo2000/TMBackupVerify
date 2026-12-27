@@ -1,5 +1,5 @@
 #!/bin/sh
-# Erzeugt docs/erklaervideo.mp4 und die Bilder für die README.
+# Erzeugt docs/explainer-en.mp4 und die Bilder für die README.
 # Braucht ffmpeg und Python mit Pillow.
 set -eu
 cd "$(dirname "$0")/.."
@@ -22,9 +22,8 @@ done
 cp "$W/de/ergebnis.png" docs/ergebnis.png
 cp "$W/de/about.png" docs/about.png
 cp "$W/de/settings.png" docs/settings.png
-python3 scripts/video.py "$W" docs/erklaervideo.mp4 de
-# Englische Fassung nur, wenn Kokoro angegeben ist (siehe scripts/video.py).
+# Das Video nur, wenn Kokoro angegeben ist (siehe scripts/video.py).
 if [ -n "${TTS_PYTHON:-}" ] && [ -n "${TTS_MODEL:-}" ]; then
-  python3 scripts/video.py "$W" docs/explainer-en.mp4 en
+  python3 scripts/video.py "$W" docs/explainer-en.mp4
 fi
 echo "Fertig"

@@ -8,15 +8,11 @@ BackupVerify ist eine kleine Mac-App, die auf **Time Machine** aufpasst. Sie zei
 
 *English: BackupVerify is a small Mac app that checks your Time Machine backups. The interface is available in English and German.*
 
-**Erklärvideo (Deutsch)**
-
-https://github.com/user-attachments/assets/8e4531aa-8d1e-4abd-933e-5c134ddcc73a
-
 **Explainer video (English)**
 
 https://github.com/user-attachments/assets/8d1bb6dd-c850-455c-9d56-f59215cf5f8c
 
-Beide auch auf der [Video-Seite](https://jolo2000.github.io/backup-verify/).
+Auch auf der [Video-Seite](https://jolo2000.github.io/backup-verify/).
 
 ![Ergebnis eines Tests, mit Beispieldaten](docs/ergebnis.png)
 
@@ -83,7 +79,7 @@ Das DMG zum Weitergeben baut `./scripts/make-dmg.sh`.
 4. `Tests/`: zeigt, was die Logik zusichert (`swift test`)
 5. `Sources/BackupVerify/`: die Oberfläche mit SwiftUI
 
-Video und Bilder entstehen mit `./scripts/make-video.sh` (braucht ffmpeg und Python mit Pillow; die englische Stimme zusätzlich [Kokoro](https://github.com/thewh1teagle/kokoro-onnx), siehe `scripts/video.py`).
+Video und Bilder entstehen mit `./scripts/make-video.sh` (braucht ffmpeg und Python mit Pillow; für das Video zusätzlich [Kokoro](https://github.com/thewh1teagle/kokoro-onnx), siehe `scripts/video.py`).
 
 ## Ideen für später
 

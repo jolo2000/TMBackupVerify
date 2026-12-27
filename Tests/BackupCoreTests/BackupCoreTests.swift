@@ -1,15 +1,27 @@
+//
+//  Name:     BackupCoreTests.swift
+//  Created:  2026-12-27
+//  Changed:  2026-12-28
+//  By:       J. Lorenz
+//  Copyright © 2026 J. Lorenz
+//  SPDX-License-Identifier: MIT (see LICENSE)
+//
+// Tests of the logic library.
+
 import Foundation
 import Testing
 @testable import BackupCore
 
 let now = Date(timeIntervalSince1970: 1_800_000_000)
 
+/// The rating follows the age and the limit.
 @Test func healthDependsOnAge() {
     #expect(Health.of(lastBackup: nil, now: now, maxDays: 3) == .never)
     #expect(Health.of(lastBackup: now - 3 * 86_400, now: now, maxDays: 3) == .ok(daysOld: 3))
     #expect(Health.of(lastBackup: now - 4 * 86_400, now: now, maxDays: 3) == .stale(daysOld: 4))
 }
 
+/// The newest snapshot date is used and AFP destinations are detected.
 @Test func readsNewestSnapshotAndDetectsAFP() throws {
     let plist: [String: Any] = ["Destinations": [[
         "LastKnownVolumeName": "Disk",
@@ -21,6 +33,7 @@ let now = Date(timeIntervalSince1970: 1_800_000_000)
         == [Destination(name: "Disk", lastBackup: now, usesAFP: true)])
 }
 
+/// Good, damaged and changed files end up in the right lists.
 @Test func restoreCheckSortsFiles() throws {
     let fm = FileManager.default
     let root = fm.temporaryDirectory.appendingPathComponent(UUID().uuidString)
@@ -28,6 +41,7 @@ let now = Date(timeIntervalSince1970: 1_800_000_000)
     let backup = root.appendingPathComponent("backup")
     defer { try? fm.removeItem(at: root) }
 
+    /// Writes a test file with a fixed modification time.
     func write(_ text: String, _ folder: URL, _ name: String, at date: Date = now) throws {
         try fm.createDirectory(at: folder, withIntermediateDirectories: true)
         let url = folder.appendingPathComponent(name)
@@ -52,16 +66,19 @@ let now = Date(timeIntervalSince1970: 1_800_000_000)
     #expect(limited.skipped.count == 3)
 }
 
+/// A test that compared nothing does not count as passed.
 @Test func emptyBackupDoesNotPass() {
     let nowhere = URL(fileURLWithPath: "/nonexistent-\(UUID().uuidString)")
     #expect(!RestoreCheck.run(backup: nowhere, original: nowhere).passed)
 }
 
+/// Only an absolute path counts as the output of `tmutil`.
 @Test func takesPathFromToolOutput() {
     #expect(LatestBackup.path(in: "Note\n/Volumes/x/2026.backup\n")?.path == "/Volumes/x/2026.backup")
     #expect(LatestBackup.path(in: "tmutil: error\n") == nil)
 }
 
+/// The folder is found at each of the known depths of a backup.
 @Test(arguments: ["2026.backup/Data", "Macintosh HD", ""])
 func findsFolderInSnapshot(prefix: String) throws {
     let fm = FileManager.default
@@ -75,6 +92,7 @@ func findsFolderInSnapshot(prefix: String) throws {
     #expect(LatestBackup.locate(URL(fileURLWithPath: "/Users/test/Missing"), in: snapshot) == nil)
 }
 
+/// English is the default; `system` follows the preferred languages.
 @Test func languageFollowsSystemUnlessChosen() {
     #expect(AppLanguage.standard == .en)
     #expect(AppLanguage.resolve(.system, preferred: ["de-DE", "en"]) == .de)
@@ -82,6 +100,7 @@ func findsFolderInSnapshot(prefix: String) throws {
     #expect(AppLanguage.resolve(.de, preferred: ["en-US"]) == .de)
 }
 
+/// Version numbers are compared part by part.
 @Test func newerReleaseIsDetected() throws {
     let json = #"{"tag_name": "v0.10.0", "html_url": "https://github.com/x/y/releases/tag/v0.10.0"}"#
     let release = try JSONDecoder().decode(Release.self, from: Data(json.utf8))

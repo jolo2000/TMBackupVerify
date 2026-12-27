@@ -1,9 +1,19 @@
+//
+//  Name:     shots.swift
+//  Created:  2026-12-27
+//  Changed:  2026-12-28
+//  By:       J. Lorenz
+//  Copyright © 2026 J. Lorenz
+//  SPDX-License-Identifier: MIT (see LICENSE)
+//
 // Renders the windows with EXAMPLE DATA as images, without showing real data.
 // Compiled by make-video.sh together with the app's views.
+
 import AppKit
 import BackupCore
 import SwiftUI
 
+/// Renders a view in a window off screen and writes it as a PNG file.
 @MainActor
 func save<V: View>(_ view: V, title: String, to path: String) {
     let window = NSWindow(contentViewController: NSHostingController(rootView: view))
@@ -20,14 +30,17 @@ func save<V: View>(_ view: V, title: String, to path: String) {
     window.orderOut(nil)
 }
 
+/// Entry point of the render tool.
 @main
 struct Shots {
+    /// Renders every state of the app with example data into the given folder.
     @MainActor
     static func main() {
         let out = CommandLine.arguments[1]
         NSApplication.shared.setActivationPolicy(.accessory)
         NSApp.applicationIconImage = NSImage(contentsOfFile: "docs/icon.png")
 
+        /// Renders the main panel in one state.
         func shot(_ name: String, destination: Destination?, configure: (Model) -> Void = { _ in }) {
             let model = Model()
             model.problem = nil

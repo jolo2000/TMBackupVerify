@@ -1,9 +1,21 @@
+//
+//  Name:     RestoreCheck.swift
+//  Created:  2026-12-27
+//  Changed:  2026-12-28
+//  By:       J. Lorenz
+//  Copyright © 2026 J. Lorenz
+//  SPDX-License-Identifier: MIT (see LICENSE)
+//
+// Sample test that compares files from a backup with the originals.
+
 import CryptoKit
 import Foundation
 
 /// Sample test: read files from the backup completely and compare them with the originals.
 public enum RestoreCheck {
+    /// The result of a test run, as lists of relative paths.
     public struct Report: Equatable, Sendable {
+        /// Creates an empty report.
         public init() {}
 
         public var verified: [String] = []
@@ -17,6 +29,9 @@ public enum RestoreCheck {
         public var cancelled = false
     }
 
+    /// Compares up to `sampleSize` randomly chosen files of `backup` with the files of
+    /// the same relative path in `original`. Checks for task cancellation between files
+    /// and calls `progress` before each file is read.
     public static func run(backup: URL, original: URL,
                            sampleSize: Int = 20, scanLimit: Int = 5_000,
                            maxFileSize: Int = 50_000_000,
@@ -63,6 +78,7 @@ public enum RestoreCheck {
         return result
     }
 
+    /// Size and modification time of a file, or nil if they cannot be read.
     private static func attributes(_ url: URL) -> (size: Int, modified: Date)? {
         guard let a = try? FileManager.default.attributesOfItem(atPath: url.path),
               let size = a[.size] as? Int, let modified = a[.modificationDate] as? Date

@@ -1,11 +1,23 @@
+//
+//  Name:     SettingsView.swift
+//  Created:  2026-12-27
+//  Changed:  2026-12-28
+//  By:       J. Lorenz
+//  Copyright © 2026 J. Lorenz
+//  SPDX-License-Identifier: MIT (see LICENSE)
+//
+// The settings window.
+
 import BackupCore
 import SwiftUI
 
+/// Form for all settings, including the update check.
 struct SettingsView: View {
     @ObservedObject var settings = Settings.shared
     @ObservedObject var updater = Updater.shared
     @State private var loginError: String?
 
+    /// The form.
     var body: some View {
         Form {
             Picker(tr("Sprache", "Language"), selection: $settings.language) {

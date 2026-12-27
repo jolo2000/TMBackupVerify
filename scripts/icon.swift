@@ -1,4 +1,14 @@
-// Draws the app icon: swift scripts/icon.swift target.png
+//
+//  Name:     icon.swift
+//  Created:  2026-12-27
+//  Changed:  2026-12-28
+//  By:       J. Lorenz
+//  Copyright © 2026 J. Lorenz
+//  SPDX-License-Identifier: MIT (see LICENSE)
+//
+// Draws the app icon.
+// Usage: swift scripts/icon.swift target.png
+
 import AppKit
 
 let size = 1024
@@ -6,6 +16,7 @@ let rep = NSBitmapImageRep(bitmapDataPlanes: nil, pixelsWide: size, pixelsHigh: 
     samplesPerPixel: 4, hasAlpha: true, isPlanar: false, colorSpaceName: .deviceRGB, bytesPerRow: 0, bitsPerPixel: 0)!
 NSGraphicsContext.current = NSGraphicsContext(bitmapImageRep: rep)
 
+/// A rectangle with rounded corners.
 func rounded(_ rect: NSRect, _ radius: CGFloat) -> NSBezierPath {
     NSBezierPath(roundedRect: rect, xRadius: radius, yRadius: radius)
 }

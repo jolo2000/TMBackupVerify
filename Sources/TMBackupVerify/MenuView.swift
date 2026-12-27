@@ -1,10 +1,22 @@
+//
+//  Name:     MenuView.swift
+//  Created:  2026-12-27
+//  Changed:  2026-12-28
+//  By:       J. Lorenz
+//  Copyright © 2026 J. Lorenz
+//  SPDX-License-Identifier: MIT (see LICENSE)
+//
+// The main panel with status, restore test and buttons.
+
 import BackupCore
 import SwiftUI
 
+/// Main panel, shown both from the menu bar and as a window.
 struct MenuView: View {
     @ObservedObject var model: Model
     @ObservedObject var settings = Settings.shared
 
+    /// Status of each destination, the restore test and the buttons.
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
             Text("TMBackupVerify").font(.headline)
@@ -69,6 +81,7 @@ struct MenuView: View {
         .frame(width: 340)
     }
 
+    /// Status line for one destination.
     private func description(_ health: Health) -> String {
         switch health {
         case .ok(let days): "✅ " + tr("Letztes Backup ", "Last backup ") + age(days)
@@ -77,6 +90,7 @@ struct MenuView: View {
         }
     }
 
+    /// The age in words, for example "2 days ago".
     private func age(_ days: Int) -> String {
         switch days {
         case 0: tr("in den letzten 24 Stunden", "within the last 24 hours")

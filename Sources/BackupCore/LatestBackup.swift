@@ -1,10 +1,23 @@
+//
+//  Name:     LatestBackup.swift
+//  Created:  2026-12-27
+//  Changed:  2026-12-28
+//  By:       J. Lorenz
+//  Copyright © 2026 J. Lorenz
+//  SPDX-License-Identifier: MIT (see LICENSE)
+//
+// Finds and mounts the latest backup.
+
 import Foundation
 
 /// Finds the latest Time Machine backup and the matching folder inside it.
 public enum LatestBackup {
+    /// An error with a message that can be shown to the user.
     public struct Failure: LocalizedError, Equatable {
         public let message: String
+        /// Creates an error with the given message.
         public init(message: String) { self.message = message }
+        /// The message, as used by `localizedDescription`.
         public var errorDescription: String? { message }
     }
 

@@ -1,3 +1,13 @@
+//
+//  Name:     Updater.swift
+//  Created:  2026-12-27
+//  Changed:  2026-12-28
+//  By:       J. Lorenz
+//  Copyright © 2026 J. Lorenz
+//  SPDX-License-Identifier: MIT (see LICENSE)
+//
+// Check for updates on GitHub.
+
 import AppKit
 import BackupCore
 
@@ -18,6 +28,7 @@ final class Updater: ObservableObject {
         check(manual: false)
     }
 
+    /// Fetches the latest release and reports the result in `status`.
     func check(manual: Bool) {
         guard !checking else { return }
         checking = true
@@ -42,6 +53,7 @@ final class Updater: ObservableObject {
         }
     }
 
+    /// Asks the user whether to open the release page.
     private func offer(_ release: Release) {
         // Only open pages on github.com, whatever the response contains.
         guard release.page.scheme == "https", release.page.host == "github.com" else { return }

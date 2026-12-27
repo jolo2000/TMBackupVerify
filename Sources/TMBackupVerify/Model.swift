@@ -1,8 +1,19 @@
+//
+//  Name:     Model.swift
+//  Created:  2026-12-27
+//  Changed:  2026-12-28
+//  By:       J. Lorenz
+//  Copyright © 2026 J. Lorenz
+//  SPDX-License-Identifier: MIT (see LICENSE)
+//
+// State of the app: status, warnings and the running restore test.
+
 import AppKit
 import BackupCore
 import Combine
 import UserNotifications
 
+/// Holds everything the main panel shows.
 @MainActor
 final class Model: ObservableObject {
     @Published var destinations: [Destination] = []
@@ -15,11 +26,13 @@ final class Model: ObservableObject {
     private var warned = false
     private var observer: AnyCancellable?
 
+    /// True if the menu bar icon should show a warning.
     var needsAttention: Bool {
         problem != nil || destinations.isEmpty || report?.failed.isEmpty == false
             || !destinations.contains { isFresh($0) }
     }
 
+    /// Reads the status and keeps it up to date.
     init() {
         refresh()
         // Apply a changed warning limit or language right away.
@@ -35,10 +48,12 @@ final class Model: ObservableObject {
         }
     }
 
+    /// Rates the last backup of a destination against the warning limit.
     func health(_ destination: Destination) -> Health {
         Health.of(lastBackup: destination.lastBackup, now: Date(), maxDays: Settings.shared.maxDays)
     }
 
+    /// True if the last backup is within the limit.
     private func isFresh(_ destination: Destination) -> Bool {
         if case .ok = health(destination) { return true }
         return false
@@ -58,6 +73,7 @@ final class Model: ObservableObject {
         warnIfNeeded()
     }
 
+    /// Sends one notification when something starts to need attention.
     private func warnIfNeeded() {
         // Notifications only work from within an .app bundle.
         guard Bundle.main.bundleIdentifier != nil else { return }
@@ -76,6 +92,7 @@ final class Model: ObservableObject {
         }
     }
 
+    /// Opens the Full Disk Access page of System Settings.
     func openPrivacySettings() {
         let url = "x-apple.systempreferences:com.apple.preference.security?Privacy_AllFiles"
         NSWorkspace.shared.open(URL(string: url)!)
@@ -113,6 +130,7 @@ final class Model: ObservableObject {
         }
     }
 
+    /// Updates the progress text.
     private func show(_ text: String) {
         progress = text
     }
@@ -123,6 +141,7 @@ final class Model: ObservableObject {
         progress = tr("Wird abgebrochen …", "Cancelling …")
     }
 
+    /// Asks the user for the folder to test; nil if cancelled.
     private func chooseFolder() -> URL? {
         NSApp.activate(ignoringOtherApps: true)
         let panel = NSOpenPanel()

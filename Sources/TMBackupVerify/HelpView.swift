@@ -1,9 +1,21 @@
+//
+//  Name:     HelpView.swift
+//  Created:  2026-12-27
+//  Changed:  2026-12-28
+//  By:       J. Lorenz
+//  Copyright © 2026 J. Lorenz
+//  SPDX-License-Identifier: MIT (see LICENSE)
+//
+// The built-in help.
+
 import BackupCore
 import SwiftUI
 
+/// The help window.
 struct HelpView: View {
     @ObservedObject var settings = Settings.shared
 
+    /// Headings and texts of the help, in the current language.
     private var sections: [(String, String)] {
         [
             (tr("Was macht die App?", "What does the app do?"),
@@ -27,6 +39,7 @@ struct HelpView: View {
         ]
     }
 
+    /// A scrollable list of the help sections.
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 14) {

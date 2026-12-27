@@ -1,3 +1,13 @@
+//
+//  Name:     Localization.swift
+//  Created:  2026-12-27
+//  Changed:  2026-12-28
+//  By:       J. Lorenz
+//  Copyright © 2026 J. Lorenz
+//  SPDX-License-Identifier: MIT (see LICENSE)
+//
+// Choice of the interface language and the two-language text helper.
+
 import Foundation
 
 /// Two languages without string files: every text is written in both versions in the code.
@@ -15,6 +25,7 @@ public enum AppLanguage: String, CaseIterable, Sendable {
         return preferred.first?.hasPrefix("de") == true ? .de : .en
     }
 
+    /// The language that is in effect right now.
     public static var current: AppLanguage {
         let choice = UserDefaults.standard.string(forKey: key).flatMap(AppLanguage.init) ?? standard
         return resolve(choice, preferred: Locale.preferredLanguages)

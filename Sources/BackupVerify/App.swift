@@ -24,8 +24,8 @@ private struct StatusIcon: View {
     }
 }
 
-/// macOS blendet Menüleisten-Symbole aus, wenn der Platz nicht reicht (Notch).
-/// Deshalb zeigt die App beim Start und beim erneuten Öffnen auch ein Fenster.
+/// macOS hides menu bar icons when there is not enough room (notch).
+/// So the app also shows a window at launch and when opened again.
 @MainActor
 final class AppDelegate: NSObject, NSApplicationDelegate {
     let model = Model()

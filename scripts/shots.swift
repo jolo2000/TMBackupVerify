@@ -1,5 +1,5 @@
-// Rendert die Fenster mit BEISPIELDATEN als Bilder, ohne echte Daten zu zeigen.
-// Wird von make-video.sh zusammen mit den Ansichten der App übersetzt.
+// Renders the windows with EXAMPLE DATA as images, without showing real data.
+// Compiled by make-video.sh together with the app's views.
 import AppKit
 import BackupCore
 import SwiftUI
@@ -35,27 +35,26 @@ struct Shots {
             configure(model)
             save(MenuView(model: model), title: "BackupVerify", to: "\(out)/\(name).png")
         }
-        let today = Destination(name: tr("Backup-Platte", "Backup Disk"), lastBackup: Date(), usesAFP: false)
+        let today = Destination(name: "Backup Disk", lastBackup: Date(), usesAFP: false)
 
         shot("ok", destination: today)
-        shot("alt", destination: Destination(name: tr("Backup-Platte", "Backup Disk"),
+        shot("stale", destination: Destination(name: "Backup Disk",
              lastBackup: Date() - 9 * 86_400, usesAFP: false))
-        shot("afp", destination: Destination(name: tr("Netzlaufwerk", "Network Drive"), lastBackup: Date(), usesAFP: true))
-        shot("laeuft", destination: today) {
+        shot("afp", destination: Destination(name: "Network Drive", lastBackup: Date(), usesAFP: true))
+        shot("running", destination: today) {
             $0.checking = true
-            $0.progress = tr("Datei 7 von höchstens 20: Reiseplan.pdf", "File 7 of at most 20: TravelPlan.pdf")
+            $0.progress = "File 7 of at most 20: TravelPlan.pdf"
         }
-        shot("ergebnis", destination: today) {
+        shot("result", destination: today) {
             var report = RestoreCheck.Report()
             report.verified = (1...20).map { "\($0)" }
             report.skipped = (1...5).map { "\($0)" }
             $0.report = report
         }
-        shot("zugriff", destination: nil) {
-            $0.problem = tr("Time-Machine-Status nicht lesbar. Gib der App vollen Festplattenzugriff und starte sie neu.",
-                            "Cannot read the Time Machine status. Give the app Full Disk Access and restart it.")
+        shot("access", destination: nil) {
+            $0.problem = "Cannot read the Time Machine status. Give the app Full Disk Access and restart it."
         }
-        save(SettingsView(), title: tr("Einstellungen", "Settings"), to: "\(out)/settings.png")
-        save(AboutView(), title: tr("Über BackupVerify", "About BackupVerify"), to: "\(out)/about.png")
+        save(SettingsView(), title: "Settings", to: "\(out)/settings.png")
+        save(AboutView(), title: "About BackupVerify", to: "\(out)/about.png")
     }
 }

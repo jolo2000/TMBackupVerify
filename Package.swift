@@ -5,7 +5,7 @@ let package = Package(
     name: "BackupVerify",
     platforms: [.macOS(.v14)],
     targets: [
-        // Reine Logik ohne Oberfläche, deshalb gut testbar.
+        // Pure logic without a user interface, so it is easy to test.
         .target(name: "BackupCore"),
         .executableTarget(name: "BackupVerify", dependencies: ["BackupCore"]),
         .testTarget(name: "BackupCoreTests", dependencies: ["BackupCore"]),

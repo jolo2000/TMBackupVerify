@@ -2,7 +2,7 @@ import AppKit
 import BackupCore
 import SwiftUI
 
-/// Die App hat kein Menü oben links, deshalb verwaltet sie ihre Fenster selbst.
+/// The app has no main menu, so it manages its windows itself.
 @MainActor
 enum Windows {
     private static var open: [String: NSWindow] = [:]
@@ -14,7 +14,7 @@ enum Windows {
             let window = NSWindow(contentViewController: controller)
             window.styleMask = [.titled, .closable]
             window.isReleasedWhenClosed = false
-            // Erst die Größe setzen, sonst sitzt das Fenster nicht in der Mitte.
+            // Set the size first, otherwise the window is not centered.
             window.setContentSize(controller.view.fittingSize)
             window.center()
             open[id] = window

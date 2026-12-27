@@ -1,7 +1,7 @@
 import AppKit
 import BackupCore
 
-/// Fragt GitHub nach der neuesten Veröffentlichung. Installiert nichts selbst.
+/// Asks GitHub for the latest release. Installs nothing by itself.
 @MainActor
 final class Updater: ObservableObject {
     static let shared = Updater()
@@ -11,7 +11,7 @@ final class Updater: ObservableObject {
     @Published var status = ""
     @Published var checking = false
 
-    /// Automatisch höchstens einmal am Tag und nur, wenn eingeschaltet.
+    /// Automatically at most once a day, and only if enabled.
     func checkIfDue() {
         let last = UserDefaults.standard.object(forKey: "lastUpdateCheck") as? Date
         guard Settings.shared.checkUpdates, Date().timeIntervalSince(last ?? .distantPast) > 86_400 else { return }
@@ -43,7 +43,7 @@ final class Updater: ObservableObject {
     }
 
     private func offer(_ release: Release) {
-        // Nur Seiten auf github.com öffnen, egal was die Antwort enthält.
+        // Only open pages on github.com, whatever the response contains.
         guard release.page.scheme == "https", release.page.host == "github.com" else { return }
         let alert = NSAlert()
         alert.messageText = status

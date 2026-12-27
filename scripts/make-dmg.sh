@@ -1,5 +1,5 @@
 #!/bin/sh
-# Baut build/BackupVerify-<Version>.dmg zum Weitergeben.
+# Builds build/BackupVerify-<version>.dmg for distribution.
 set -eu
 cd "$(dirname "$0")/.."
 DIST=1 ./scripts/make-app.sh
@@ -10,4 +10,4 @@ cp -R "$APP" "$STAGE/"
 ln -s /Applications "$STAGE/Applications"
 hdiutil create -quiet -ov -volname BackupVerify -srcfolder "$STAGE" -format UDZO "build/BackupVerify-$VERSION.dmg"
 rm -rf "$STAGE"
-echo "Fertig: build/BackupVerify-$VERSION.dmg"
+echo "Done: build/BackupVerify-$VERSION.dmg"

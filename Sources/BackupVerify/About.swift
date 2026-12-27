@@ -2,7 +2,7 @@ import AppKit
 import BackupCore
 import SwiftUI
 
-/// Name, Version, Lizenz und verwendete Bausteine.
+/// Name, version, license and used components.
 struct AboutView: View {
     @ObservedObject var settings = Settings.shared
 

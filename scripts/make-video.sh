@@ -1,6 +1,6 @@
 #!/bin/sh
-# Erzeugt docs/explainer-en.mp4 und die Bilder für die README.
-# Braucht ffmpeg und Python mit Pillow.
+# Creates docs/explainer-en.mp4 and the images for the README.
+# Needs ffmpeg and Python with Pillow.
 set -eu
 cd "$(dirname "$0")/.."
 W=$(mktemp -d)
@@ -8,22 +8,19 @@ swiftc -parse-as-library -emit-library -emit-module -module-name BackupCore \
   -emit-module-path "$W/BackupCore.swiftmodule" -o "$W/libBackupCore.dylib" Sources/BackupCore/*.swift
 swiftc -parse-as-library -swift-version 5 -I "$W" -L "$W" -lBackupCore -o "$W/shots" \
   $(ls Sources/BackupVerify/*.swift | grep -v '/App.swift$') scripts/shots.swift
-# In einem Kopie-Paket ausführen, damit Version und Lizenz stimmen. Ohne
-# Bundle-Kennung fragt die Kopie nicht nach Mitteilungen.
+# Run inside a copy of the bundle so that version and license are right. Without
+# a bundle identifier the copy does not ask for notification permission.
 ./scripts/make-app.sh >/dev/null
 cp -R build/BackupVerify.app "$W/Shots.app"
 plutil -remove CFBundleIdentifier "$W/Shots.app/Contents/Info.plist"
 cp "$W/shots" "$W/Shots.app/Contents/MacOS/BackupVerify"
-# Je Sprache ein Durchlauf; "-language" überschreibt nur für diesen Start die Einstellung.
-for L in de en; do
-  mkdir "$W/$L"
-  DYLD_LIBRARY_PATH="$W" "$W/Shots.app/Contents/MacOS/BackupVerify" "$W/$L" -language $L
-done
-cp "$W/en/ergebnis.png" docs/ergebnis.png
-cp "$W/en/about.png" docs/about.png
-cp "$W/en/settings.png" docs/settings.png
-# Das Video nur, wenn Kokoro angegeben ist (siehe scripts/video.py).
+# "-language" overrides the setting for this launch only.
+DYLD_LIBRARY_PATH="$W" "$W/Shots.app/Contents/MacOS/BackupVerify" "$W" -language en
+cp "$W/result.png" docs/result.png
+cp "$W/about.png" docs/about.png
+cp "$W/settings.png" docs/settings.png
+# The video only if Kokoro is given (see scripts/video.py).
 if [ -n "${TTS_PYTHON:-}" ] && [ -n "${TTS_MODEL:-}" ]; then
   python3 scripts/video.py "$W" docs/explainer-en.mp4
 fi
-echo "Fertig"
+echo "Done"

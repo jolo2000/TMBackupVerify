@@ -1,50 +1,48 @@
-<img src="docs/icon.png" width="128" alt="BackupVerify-Symbol">
+<img src="docs/icon.png" width="128" alt="BackupVerify icon">
 
 # BackupVerify
 
-**Check your backups for Time Machine.** Merk es, bevor das Backup fehlt.
+**Check your backups for Time Machine.** Know before your backup is missing.
 
-BackupVerify ist eine kleine Mac-App, die auf **Time Machine** aufpasst. Sie zeigt, wie alt das letzte Backup ist, und prüft stichprobenartig, ob sich Dateien daraus lesen lassen. Von deinen Dateien verlässt nichts den Mac. Ein Lernprojekt.
+BackupVerify is a small Mac app that keeps an eye on **Time Machine**. It shows how old your last backup is and tests with a sample whether files can be read back from it. Nothing about your files ever leaves your Mac. A learning project.
 
-*English: BackupVerify is a small Mac app that checks your Time Machine backups. The interface is available in English and German.*
-
-**Explainer video (English)**
+**Explainer video** (under a minute)
 
 https://github.com/user-attachments/assets/8d1bb6dd-c850-455c-9d56-f59215cf5f8c
 
-Auch auf der [Video-Seite](https://jolo2000.github.io/backup-verify/).
+Also on the [video page](https://jolo2000.github.io/backup-verify/).
 
-![Test result, example data](docs/ergebnis.png)
+![Test result, example data](docs/result.png)
 
 ## Download
 
-**[BackupVerify-0.1.dmg herunterladen](https://github.com/jolo2000/backup-verify/releases/latest/download/BackupVerify-0.1.dmg)** (macOS 14 oder neuer, Apple Silicon und Intel)
+**[Download BackupVerify-0.1.dmg](https://github.com/jolo2000/backup-verify/releases/latest/download/BackupVerify-0.1.dmg)** (macOS 14 or later, Apple Silicon and Intel)
 
-1. DMG öffnen und BackupVerify in den Ordner **Programme** ziehen.
-2. App starten. macOS blockiert sie zunächst, weil sie **nicht von Apple notarisiert** ist.
-3. Systemeinstellungen → Datenschutz & Sicherheit, dort bei BackupVerify auf **Dennoch öffnen** klicken. (Bei macOS 14: Rechtsklick auf die App → Öffnen.)
-4. Festplattenvollzugriff erteilen (siehe unten) und die App neu starten.
+1. Open the DMG and drag BackupVerify into **Applications**.
+2. Start the app. macOS blocks it at first because it is **not notarized by Apple**.
+3. Go to System Settings → Privacy & Security and click **Open Anyway** next to BackupVerify. (On macOS 14: right-click the app → Open.)
+4. Grant Full Disk Access (see below) and restart the app.
 
-Nach einem Update muss der Festplattenvollzugriff eventuell neu erteilt werden.
+After an update you may have to grant Full Disk Access again.
 
-## Funktionen
+## Features
 
-- **Status:** Backup-Ziel und Alter des letzten Backups
-- **Warnung:** Warndreieck und Mitteilung, wenn das letzte Backup älter als die eingestellte Grenze ist (Standard: 3 Tage)
-- **macOS 27:** Hinweis bei Zielen mit dem alten AFP-Protokoll (z. B. Time Capsule)
-- **Wiederherstellung testen:** Du wählst einen Ordner. Die App sucht den neuesten Backup-Stand, liest bis zu 20 Dateien und vergleicht sie per SHA-256 mit den Originalen
-- Fortschrittsanzeige und Abbrechen
-- **Englisch und Deutsch:** Standard ist Englisch, in den Einstellungen auf Deutsch oder Systemsprache umstellbar
-- **Einstellungen:** Sprache, Warngrenze, Start beim Anmelden, Startbildschirm, Fenster beim Start
-- **Hilfe** in der App und ein Startbildschirm
-- **Nach Updates suchen:** auf Knopfdruck oder, wenn eingeschaltet, täglich. Nur dafür fragt die App bei github.com an
-- **Über-Fenster** mit Version und Lizenz
+- **Status:** backup destination and age of the last backup
+- **Warning:** warning triangle and notification when the last backup is older than the limit you set (default: 3 days)
+- **macOS 27:** a note for destinations that use the old AFP protocol (e.g. Time Capsule)
+- **Test a restore:** you pick a folder. The app finds the latest backup, reads up to 20 files and compares them with the originals by SHA-256
+- Progress display and cancel
+- **English and German:** English is the default, German or the system language can be chosen in the settings
+- **Settings:** language, warning limit, start at login, splash screen, window at launch
+- Built-in **help** and a splash screen
+- **Check for updates:** on demand or, if enabled, daily. Only for this does the app contact github.com
+- **About window** with version and license
 
 <img src="docs/settings.png" width="360" alt="Settings"> <img src="docs/about.png" width="360" alt="About window">
 
-## Bauen und starten
+## Building
 
-Voraussetzungen: macOS 14 oder neuer und Xcode.
+Requirements: macOS 14 or later and Xcode.
 
 ```bash
 ./scripts/make-app.sh
@@ -54,38 +52,38 @@ Voraussetzungen: macOS 14 oder neuer und Xcode.
 open build/BackupVerify.app
 ```
 
-Beim ersten Start braucht die App **Festplattenvollzugriff**: Systemeinstellungen → Datenschutz & Sicherheit → Festplattenvollzugriff. Danach neu starten.
+On first launch the app needs **Full Disk Access**: System Settings → Privacy & Security → Full Disk Access. Restart it afterwards.
 
-Ist die Menüleiste voll (Notch), blendet macOS das Symbol aus. Ein Doppelklick auf die App öffnet dann ihr Fenster.
+If the menu bar is full (notch), macOS hides the icon. Opening the app again shows its window.
 
-Die App ist nicht notarisiert. Ohne Apple-Entwicklerzertifikat wird sie nur lokal signiert, dann muss man den Zugriff nach einem Neubau eventuell erneut erteilen.
+The app is not notarized. Without an Apple developer certificate it is only signed locally, and you may have to grant access again after a rebuild.
 
-Das DMG zum Weitergeben baut `./scripts/make-dmg.sh`.
+`./scripts/make-dmg.sh` builds the DMG for distribution.
 
-## Grenzen
+## Limitations
 
-- Der Test ist eine **Stichprobe**, keine Garantie für das ganze Backup.
-- Dateien über 50 MB, versteckte Dateien und seit dem Backup geänderte Dateien werden nicht verglichen. Durchsucht werden höchstens 5000 Dateien.
-- Nur Ordner auf dem internen Laufwerk.
-- Originale, die nur in iCloud liegen, werden für den Vergleich heruntergeladen.
-- Über das Netzwerk kann der Test mehrere Minuten dauern.
-- Das Format der Time-Machine-Einstellungen ist nicht von Apple dokumentiert.
+- The test is a **sample**, not a guarantee for the whole backup.
+- Files over 50 MB, hidden files and files changed since the backup are not compared. At most 5000 files are searched.
+- Only folders on the internal drive.
+- Originals that exist only in iCloud are downloaded for the comparison.
+- Over a network the test can take several minutes.
+- Apple does not document the format of the Time Machine preferences.
 
-## Zum Lernen
+## For learning
 
-1. `Sources/BackupCore/BackupStatus.swift`: Einstellungen lesen, Alter bewerten
-2. `Sources/BackupCore/RestoreCheck.swift`: Dateien auswählen und vergleichen
-3. `Sources/BackupCore/LatestBackup.swift`: `tmutil` aufrufen, Ordner im Backup finden
-4. `Tests/`: zeigt, was die Logik zusichert (`swift test`)
-5. `Sources/BackupVerify/`: die Oberfläche mit SwiftUI
+1. `Sources/BackupCore/BackupStatus.swift`: read the preferences, rate the age
+2. `Sources/BackupCore/RestoreCheck.swift`: choose and compare files
+3. `Sources/BackupCore/LatestBackup.swift`: call `tmutil`, find the folder in the backup
+4. `Tests/`: shows what the logic guarantees (`swift test`)
+5. `Sources/BackupVerify/`: the SwiftUI interface
 
-Video und Bilder entstehen mit `./scripts/make-video.sh` (braucht ffmpeg und Python mit Pillow; für das Video zusätzlich [Kokoro](https://github.com/thewh1teagle/kokoro-onnx), siehe `scripts/video.py`).
+`./scripts/make-video.sh` creates the images and the video (needs ffmpeg and Python with Pillow; the video also needs [Kokoro](https://github.com/thewh1teagle/kokoro-onnx), see `scripts/video.py`).
 
-## Ideen für später
+## Ideas for later
 
-- Test regelmäßig von allein ausführen
-- Updates selbst installieren
+- Run the test regularly by itself
+- Install updates by itself
 
-## Lizenz
+## License
 
-[MIT](LICENSE). Bilder und Video zeigen Beispieldaten.
+[MIT](LICENSE). Images and video show example data.

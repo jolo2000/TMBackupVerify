@@ -1,9 +1,9 @@
 #!/bin/sh
-# Baut aus dem Swift-Paket eine startbare BackupVerify.app im Ordner build/.
+# Builds a runnable BackupVerify.app in build/ from the Swift package.
 set -eu
 cd "$(dirname "$0")/.."
-# Für die Weitergabe: DIST=1 baut für Apple Silicon und Intel, signiert anonym
-# und lässt keine Pfade des Build-Rechners im Programm.
+# For distribution: DIST=1 builds for Apple Silicon and Intel, signs anonymously
+# and leaves no paths of the build machine in the binary.
 if [ -n "${DIST:-}" ]; then
   APP=build/dist/BackupVerify.app
   set -- --arch arm64 --arch x86_64 --scratch-path .build/dist \
@@ -35,9 +35,9 @@ cat > "$APP/Contents/Info.plist" <<PLIST
   <key>CFBundleLocalizations</key><array><string>en</string><string>de</string></array>
 </dict></plist>
 PLIST
-# Mit einem Entwicklerzertifikat bleibt der Festplattenzugriff nach Neubauten erhalten.
-# Nicht für DIST: Das Zertifikat enthält Name bzw. Adresse des Entwicklers.
+# With a developer certificate, Full Disk Access survives rebuilds.
+# Not for DIST: the certificate contains the developer's name or address.
 ID=""
 [ -n "${DIST:-}" ] || ID=$(security find-identity -v -p codesigning | awk '/Apple Development/ {print $2; exit}')
 codesign --force --sign "${ID:--}" "$APP"
-echo "Fertig: $APP"
+echo "Done: $APP"

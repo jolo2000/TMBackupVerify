@@ -1,4 +1,4 @@
-// Zeichnet das App-Symbol: swift scripts/icon.swift ziel.png
+// Draws the app icon: swift scripts/icon.swift target.png
 import AppKit
 
 let size = 1024
@@ -12,7 +12,7 @@ func rounded(_ rect: NSRect, _ radius: CGFloat) -> NSBezierPath {
 NSGradient(starting: NSColor(red: 0.05, green: 0.45, blue: 0.45, alpha: 1),
            ending: NSColor(red: 0.20, green: 0.75, blue: 0.60, alpha: 1))!
     .draw(in: rounded(NSRect(x: 100, y: 100, width: 824, height: 824), 185), angle: 90)
-// Uhr mit Pfeil gegen den Uhrzeigersinn: zurück in die Vergangenheit
+// Clock with a counterclockwise arrow: back in time
 let center = NSPoint(x: 512, y: 530)
 let radius: CGFloat = 245
 NSColor.white.setStroke()
@@ -24,7 +24,7 @@ ring.lineWidth = 58
 ring.lineCapStyle = .round
 ring.stroke()
 
-// Pfeilspitze am Ende des Bogens (bei 140 Grad, zeigt nach links unten)
+// Arrow head at the end of the arc (at 140 degrees, pointing down left)
 let angle = 140 * CGFloat.pi / 180
 let end = NSPoint(x: center.x + radius * cos(angle), y: center.y + radius * sin(angle))
 let along = NSPoint(x: -sin(angle), y: cos(angle))
@@ -36,7 +36,7 @@ head.line(to: NSPoint(x: end.x - across.x * 85, y: end.y - across.y * 85))
 head.close()
 head.fill()
 
-// Zeiger
+// Hands
 let hands = NSBezierPath()
 hands.move(to: NSPoint(x: 512, y: 675))
 hands.line(to: center)
@@ -46,7 +46,7 @@ hands.lineCapStyle = .round
 hands.lineJoinStyle = .round
 hands.stroke()
 
-// Kreis mit Häkchen
+// Circle with check mark
 NSColor(red: 0.10, green: 0.30, blue: 0.35, alpha: 1).setFill()
 NSBezierPath(ovalIn: NSRect(x: 590, y: 180, width: 290, height: 290)).fill()
 let check = NSBezierPath()

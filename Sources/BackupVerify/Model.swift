@@ -22,11 +22,11 @@ final class Model: ObservableObject {
 
     init() {
         refresh()
-        // Geänderte Warngrenze oder Sprache sofort übernehmen.
+        // Apply a changed warning limit or language right away.
         observer = Settings.shared.objectWillChange.sink { [weak self] _ in
             Task { @MainActor in self?.refresh() }
         }
-        // Jede Stunde neu prüfen.
+        // Check again every hour.
         Timer.scheduledTimer(withTimeInterval: 3600, repeats: true) { [weak self] _ in
             Task { @MainActor in
                 self?.refresh()
@@ -44,7 +44,7 @@ final class Model: ObservableObject {
         return false
     }
 
-    /// Liest nur die Einstellungsdatei und spricht nicht mit der Backup-Platte.
+    /// Only reads the preferences file and does not talk to the backup disk.
     func refresh() {
         do {
             let data = try Data(contentsOf: URL(fileURLWithPath: TimeMachinePreferences.path))
@@ -59,7 +59,7 @@ final class Model: ObservableObject {
     }
 
     private func warnIfNeeded() {
-        // Benachrichtigungen funktionieren nur aus einem .app-Paket heraus.
+        // Notifications only work from within an .app bundle.
         guard Bundle.main.bundleIdentifier != nil else { return }
         guard needsAttention else { warned = false; return }
         guard !warned else { return }
@@ -81,7 +81,7 @@ final class Model: ObservableObject {
         NSWorkspace.shared.open(URL(string: url)!)
     }
 
-    /// Der Nutzer wählt nur den Ordner auf dem Mac, den Backup-Stand sucht die App.
+    /// The user only picks the folder on the Mac; the app finds the backup.
     func startRestoreCheck() {
         guard let folder = chooseFolder() else { return }
         checking = true
@@ -117,7 +117,7 @@ final class Model: ObservableObject {
         progress = text
     }
 
-    /// Wirkt nach der gerade laufenden Datei.
+    /// Takes effect after the file currently being read.
     func cancelRestoreCheck() {
         check?.cancel()
         progress = tr("Wird abgebrochen …", "Cancelling …")

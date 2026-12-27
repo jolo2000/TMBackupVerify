@@ -1,10 +1,10 @@
 import Foundation
 
-/// Ein Time-Machine-Ziel, wie es in den Systemeinstellungen gespeichert ist.
+/// A Time Machine destination as stored in the system preferences.
 public struct Destination: Equatable, Sendable {
     public let name: String
     public let lastBackup: Date?
-    /// Nutzt das Ziel das alte AFP-Protokoll? macOS 27 unterstützt es nicht mehr.
+    /// Does the destination use the old AFP protocol? macOS 27 drops it.
     public let usesAFP: Bool
 
     public init(name: String, lastBackup: Date?, usesAFP: Bool) {
@@ -19,7 +19,7 @@ public enum Health: Equatable, Sendable {
     case stale(daysOld: Int)
     case never
 
-    /// `maxDays`: so viele volle Tage darf das letzte Backup alt sein.
+    /// `maxDays`: how many full days old the last backup may be.
     public static func of(lastBackup: Date?, now: Date, maxDays: Int) -> Health {
         guard let lastBackup else { return .never }
         let days = max(0, Int(now.timeIntervalSince(lastBackup) / 86_400))
@@ -30,8 +30,8 @@ public enum Health: Equatable, Sendable {
 public enum TimeMachinePreferences {
     public static let path = "/Library/Preferences/com.apple.TimeMachine.plist"
 
-    /// Liest die Ziele aus dem Inhalt der Einstellungsdatei.
-    /// Apple dokumentiert dieses Format nicht, es kann sich also ändern.
+    /// Reads the destinations from the contents of the preferences file.
+    /// Apple does not document this format, so it may change.
     public static func destinations(from data: Data) throws -> [Destination] {
         let plist = try PropertyListSerialization.propertyList(from: data, format: nil)
         guard let root = plist as? [String: Any],

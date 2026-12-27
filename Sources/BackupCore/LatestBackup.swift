@@ -1,6 +1,6 @@
 import Foundation
 
-/// Findet den neuesten Time-Machine-Stand und darin den passenden Ordner.
+/// Finds the latest Time Machine backup and the matching folder inside it.
 public enum LatestBackup {
     public struct Failure: LocalizedError, Equatable {
         public let message: String
@@ -8,8 +8,8 @@ public enum LatestBackup {
         public var errorDescription: String? { message }
     }
 
-    /// Fragt `tmutil` und bindet den Stand dabei ein. Braucht vollen Festplattenzugriff
-    /// und kann bei Netzlaufwerken lange dauern, deshalb nie im Haupt-Thread aufrufen.
+    /// Asks `tmutil`, which also mounts the backup. Needs Full Disk Access
+    /// and can be slow on network drives, so never call it on the main thread.
     public static func mount(timeout: TimeInterval = 600) throws -> URL {
         let process = Process()
         process.executableURL = URL(fileURLWithPath: "/usr/bin/tmutil")
@@ -33,14 +33,14 @@ public enum LatestBackup {
         return url
     }
 
-    /// Letzte Zeile der Ausgabe, die ein absoluter Pfad ist.
+    /// The last line of the output that is an absolute path.
     static func path(in output: String) -> URL? {
         output.split(separator: "\n").last { $0.hasPrefix("/") }
             .map { URL(fileURLWithPath: String($0), isDirectory: true) }
     }
 
-    /// Sucht `folder` (z. B. /Users/x/Documents) im Backup-Stand. Je nach Format liegt
-    /// er eine oder zwei Ebenen tiefer (etwa `….backup/Data/Users/x/Documents`).
+    /// Looks for `folder` (e.g. /Users/x/Documents) in the backup. Depending on the format
+    /// it is one or two levels down (such as `….backup/Data/Users/x/Documents`).
     public static func locate(_ folder: URL, in snapshot: URL) -> URL? {
         var level = [snapshot]
         for _ in 0...2 {

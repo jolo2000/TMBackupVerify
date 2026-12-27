@@ -1,15 +1,15 @@
 import Foundation
 
-/// Zwei Sprachen ohne Übersetzungsdateien: Jeder Text steht in beiden Fassungen im Code.
+/// Two languages without string files: every text is written in both versions in the code.
 public enum AppLanguage: String, CaseIterable, Sendable {
     case system, de, en
 
-    /// Schlüssel in den Einstellungen.
+    /// Key in the user defaults.
     public static let key = "language"
-    /// Gilt, solange der Nutzer nichts gewählt hat.
+    /// Applies until the user chooses something.
     public static let standard = AppLanguage.en
 
-    /// Aus der Wahl des Nutzers oder, bei „system“, aus den Systemsprachen.
+    /// From the user's choice or, for `system`, from the preferred system languages.
     public static func resolve(_ choice: AppLanguage, preferred: [String]) -> AppLanguage {
         if choice != .system { return choice }
         return preferred.first?.hasPrefix("de") == true ? .de : .en
@@ -21,6 +21,7 @@ public enum AppLanguage: String, CaseIterable, Sendable {
     }
 }
 
+/// Returns the German or the English text, depending on the chosen language.
 public func tr(_ de: String, _ en: String) -> String {
     AppLanguage.current == .de ? de : en
 }

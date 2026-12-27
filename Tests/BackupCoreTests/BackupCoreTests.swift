@@ -12,13 +12,13 @@ let now = Date(timeIntervalSince1970: 1_800_000_000)
 
 @Test func readsNewestSnapshotAndDetectsAFP() throws {
     let plist: [String: Any] = ["Destinations": [[
-        "LastKnownVolumeName": "Platte",
+        "LastKnownVolumeName": "Disk",
         "NetworkURL": "afp://example.local/Backup",
         "SnapshotDates": [now - 100, now, now - 200],
     ]]]
     let data = try PropertyListSerialization.data(fromPropertyList: plist, format: .binary, options: 0)
     #expect(try TimeMachinePreferences.destinations(from: data)
-        == [Destination(name: "Platte", lastBackup: now, usesAFP: true)])
+        == [Destination(name: "Disk", lastBackup: now, usesAFP: true)])
 }
 
 @Test func restoreCheckSortsFiles() throws {
@@ -34,20 +34,20 @@ let now = Date(timeIntervalSince1970: 1_800_000_000)
         try text.write(to: url, atomically: true, encoding: .utf8)
         try fm.setAttributes([.modificationDate: date], ofItemAtPath: url.path)
     }
-    try write("gleich", original, "gut.txt")
-    try write("gleich", backup, "gut.txt")
-    try write("heil", original, "kaputt.txt")
-    try write("h3il", backup, "kaputt.txt")
-    try write("neue Fassung", original, "geaendert.txt", at: now + 60)
-    try write("alt", backup, "geaendert.txt")
+    try write("same", original, "good.txt")
+    try write("same", backup, "good.txt")
+    try write("intact", original, "broken.txt")
+    try write("1ntact", backup, "broken.txt")
+    try write("new version", original, "changed.txt", at: now + 60)
+    try write("old", backup, "changed.txt")
 
     let report = RestoreCheck.run(backup: backup, original: original)
-    #expect(report.verified == ["gut.txt"])
-    #expect(report.failed == ["kaputt.txt"])
-    #expect(report.skipped == ["geaendert.txt"])
+    #expect(report.verified == ["good.txt"])
+    #expect(report.failed == ["broken.txt"])
+    #expect(report.skipped == ["changed.txt"])
     #expect(!report.passed)
 
-    // Zu große Dateien werden gar nicht erst gelesen.
+    // Files that are too large are not read at all.
     let limited = RestoreCheck.run(backup: backup, original: original, maxFileSize: 1)
     #expect(limited.skipped.count == 3)
 }
@@ -58,8 +58,8 @@ let now = Date(timeIntervalSince1970: 1_800_000_000)
 }
 
 @Test func takesPathFromToolOutput() {
-    #expect(LatestBackup.path(in: "Hinweis\n/Volumes/x/2026.backup\n")?.path == "/Volumes/x/2026.backup")
-    #expect(LatestBackup.path(in: "tmutil: Fehler\n") == nil)
+    #expect(LatestBackup.path(in: "Note\n/Volumes/x/2026.backup\n")?.path == "/Volumes/x/2026.backup")
+    #expect(LatestBackup.path(in: "tmutil: error\n") == nil)
 }
 
 @Test(arguments: ["2026.backup/Data", "Macintosh HD", ""])
@@ -72,7 +72,7 @@ func findsFolderInSnapshot(prefix: String) throws {
 
     let found = LatestBackup.locate(URL(fileURLWithPath: "/Users/test/Documents"), in: snapshot)
     #expect(found?.resolvingSymlinksInPath().path == expected.resolvingSymlinksInPath().path)
-    #expect(LatestBackup.locate(URL(fileURLWithPath: "/Users/test/Fehlt"), in: snapshot) == nil)
+    #expect(LatestBackup.locate(URL(fileURLWithPath: "/Users/test/Missing"), in: snapshot) == nil)
 }
 
 @Test func languageFollowsSystemUnlessChosen() {

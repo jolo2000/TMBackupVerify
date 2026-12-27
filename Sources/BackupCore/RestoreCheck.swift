@@ -1,18 +1,18 @@
 import CryptoKit
 import Foundation
 
-/// Stichprobe: Dateien aus dem Backup vollständig lesen und mit dem Original vergleichen.
+/// Sample test: read files from the backup completely and compare them with the originals.
 public enum RestoreCheck {
     public struct Report: Equatable, Sendable {
         public init() {}
 
         public var verified: [String] = []
-        /// Original inzwischen geändert oder gelöscht: kein Vergleich möglich.
+        /// Original changed or deleted since, or file too large: not compared.
         public var skipped: [String] = []
-        /// Nicht lesbar oder trotz gleicher Größe und Änderungszeit anderer Inhalt.
+        /// Unreadable, or different content despite equal size and modification time.
         public var failed: [String] = []
 
-        /// Bestanden nur, wenn wirklich etwas verglichen wurde.
+        /// Passed only if something was actually compared.
         public var passed: Bool { failed.isEmpty && !verified.isEmpty && !cancelled }
         public var cancelled = false
     }
@@ -30,7 +30,7 @@ public enum RestoreCheck {
             let copy = backup.appendingPathComponent(path)
             let source = original.appendingPathComponent(path)
             guard let a = attributes(source), let b = attributes(copy),
-                  // Große Dateien würden über das Netzwerk viele Minuten dauern.
+                  // Large files would take many minutes over a network.
                   a.size == b.size, a.size <= maxFileSize,
                   abs(a.modified.timeIntervalSince(b.modified)) < 2,
                   let expected = try? hash(source)
@@ -49,7 +49,7 @@ public enum RestoreCheck {
         return report
     }
 
-    /// Relative Pfade aller normalen Dateien, versteckte ausgenommen.
+    /// Relative paths of all regular files, hidden ones excluded.
     private static func files(in root: URL, limit: Int) -> [String] {
         guard let walker = FileManager.default.enumerator(atPath: root.path) else { return [] }
         var result: [String] = []
@@ -70,7 +70,7 @@ public enum RestoreCheck {
         return (size, modified)
     }
 
-    /// Liest in Blöcken, damit auch große Dateien wenig Arbeitsspeicher brauchen.
+    /// Reads in chunks so that large files need little memory.
     private static func hash(_ url: URL) throws -> SHA256.Digest {
         let handle = try FileHandle(forReadingFrom: url)
         defer { try? handle.close() }

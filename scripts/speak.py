@@ -1,4 +1,4 @@
-"""Spricht Text mit Kokoro: speak.py MODELL STIMMEN STIMME ziel.wav textdatei"""
+"""Speaks text with Kokoro: speak.py MODEL VOICES VOICE target.wav textfile"""
 import sys, soundfile
 from kokoro_onnx import Kokoro
 

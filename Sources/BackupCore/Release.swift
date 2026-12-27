@@ -1,6 +1,6 @@
 import Foundation
 
-/// Eine Veröffentlichung auf GitHub.
+/// A release on GitHub.
 public struct Release: Decodable, Equatable, Sendable {
     public let tagName: String
     public let page: URL
@@ -14,8 +14,8 @@ public struct Release: Decodable, Equatable, Sendable {
         tagName.hasPrefix("v") ? String(tagName.dropFirst()) : tagName
     }
 
-    /// Vergleicht Zahlen als Zahlen, damit 0.10 neuer ist als 0.9.
-    /// Fehlende Stellen zählen als 0: "0.1.0" und "0.1" sind dieselbe Version.
+    /// Compares numbers as numbers, so 0.10 is newer than 0.9.
+    /// Missing parts count as 0: "0.1.0" and "0.1" are the same version.
     public func isNewer(than current: String) -> Bool {
         var new = version.split(separator: ".").map { Int($0) ?? 0 }
         var old = current.split(separator: ".").map { Int($0) ?? 0 }

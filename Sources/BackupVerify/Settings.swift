@@ -2,7 +2,7 @@ import BackupCore
 import ServiceManagement
 import SwiftUI
 
-/// Alle Einstellungen. Ansichten beobachten sie und zeichnen sich bei Änderungen neu.
+/// All settings. Views observe them and redraw on changes.
 @MainActor
 final class Settings: ObservableObject {
     static let shared = Settings()
@@ -13,7 +13,7 @@ final class Settings: ObservableObject {
     @Published var maxDays: Int { didSet { store.set(maxDays, forKey: "maxDays") } }
     @Published var showSplash: Bool { didSet { store.set(showSplash, forKey: "showSplash") } }
     @Published var showWindow: Bool { didSet { store.set(showWindow, forKey: "showWindow") } }
-    /// Aus, bis der Nutzer es einschaltet: Sonst spricht die App mit niemandem.
+    /// Off until the user turns it on: otherwise the app talks to nobody.
     @Published var checkUpdates: Bool { didSet { store.set(checkUpdates, forKey: "checkUpdates") } }
 
     private init() {

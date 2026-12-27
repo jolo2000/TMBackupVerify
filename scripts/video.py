@@ -27,7 +27,7 @@ SCENES = [
     ("ergebnis", "Das Ergebnis", "Jede Datei wird mit dem Original verglichen. Eine Stichprobe, keine Garantie.",
      "Jede Datei wird mit dem Original verglichen. Das ist eine Stichprobe, keine Garantie für das ganze Backup."),
     ("zugriff", "Einmal einrichten", "Festplattenvollzugriff unter Datenschutz & Sicherheit",
-     "Zum Lesen braucht die App einmalig den Festplattenvollzugriff. Sie sendet nichts ins Internet."),
+     "Zum Lesen braucht die App einmalig den Festplattenvollzugriff. Von deinen Dateien verlässt nichts den Mac."),
     ("ende", "", "", "Backup Verify ist ein Lernprojekt, quelloffen unter der M I T Lizenz."),
 ]
 
@@ -44,14 +44,14 @@ ENGLISH = [
     ("ergebnis", "The result", "Each file is compared with the original. A sample, not a guarantee.",
      "Every file is compared with the original. It is a sample, not a guarantee for the whole backup."),
     ("zugriff", "Set up once", "Full Disk Access under Privacy & Security",
-     "To read your backup, the app needs Full Disk Access once. It sends nothing to the internet."),
+     "To read your backup, the app needs Full Disk Access once. Nothing about your files ever leaves your Mac."),
     ("ende", "", "", "Backup Verify is a learning project, open source under the M I T license."),
 ]
 if LANG == "en":
     SCENES = ENGLISH
 TAGLINE, LICENSE_LINE, NOTE = (
     ("Backup checks for Time Machine", "Open source under the MIT license",
-     "All data in this video is made up. The app's interface is German.") if LANG == "en" else
+     "All data in this video is made up.") if LANG == "en" else
     ("Merk es, bevor das Backup fehlt", "Quelloffen unter der MIT-Lizenz",
      "Alle Angaben in diesem Video sind Beispieldaten."))
 
@@ -76,7 +76,7 @@ def frame(name, title, caption):
             text(draw, 790, LICENSE_LINE, 48)
             text(draw, 870, NOTE, 40, color=(190, 200, 215))
     else:
-        shot = Image.open(work / f"{name}.png").convert("RGBA")
+        shot = Image.open(work / LANG / f"{name}.png").convert("RGBA")
         scale = min(1100 / shot.width, 740 / shot.height)
         shot = shot.resize((int(shot.width * scale), int(shot.height * scale)), Image.LANCZOS)
         img.paste(shot, ((W - shot.width) // 2, 170 + (740 - shot.height) // 2), shot)

@@ -1,8 +1,11 @@
 import AppKit
+import BackupCore
 import SwiftUI
 
 /// Name, Version, Lizenz und verwendete Bausteine.
 struct AboutView: View {
+    @ObservedObject var settings = Settings.shared
+
     private func info(_ key: String) -> String {
         Bundle.main.object(forInfoDictionaryKey: key) as? String ?? "–"
     }
@@ -19,9 +22,10 @@ struct AboutView: View {
             Text("Version \(info("CFBundleShortVersionString")) (\(info("CFBundleVersion")))")
                 .textSelection(.enabled)
             Text(info("NSHumanReadableCopyright")).font(.callout).foregroundStyle(.secondary)
-            Text("Enthält keine fremden Bibliotheken, nur Bestandteile von macOS.")
+            Text(tr("Enthält keine fremden Bibliotheken, nur Bestandteile von macOS.",
+                    "Contains no third-party libraries, only parts of macOS."))
                 .font(.callout).multilineTextAlignment(.center)
-            GroupBox("Lizenz (MIT)") {
+            GroupBox(tr("Lizenz (MIT)", "License (MIT)")) {
                 ScrollView {
                     Text(verbatim: license).font(.caption).textSelection(.enabled)
                         .frame(maxWidth: .infinity, alignment: .leading).padding(4)
@@ -35,21 +39,3 @@ struct AboutView: View {
     }
 }
 
-/// Die App hat kein Menü oben links, deshalb öffnet ein Knopf dieses Fenster.
-@MainActor
-enum AboutWindow {
-    private static var window: NSWindow?
-
-    static func show() {
-        if window == nil {
-            let new = NSWindow(contentViewController: NSHostingController(rootView: AboutView()))
-            new.title = "Über BackupVerify"
-            new.styleMask = [.titled, .closable]
-            new.isReleasedWhenClosed = false
-            new.center()
-            window = new
-        }
-        NSApp.activate(ignoringOtherApps: true)
-        window?.makeKeyAndOrderFront(nil)
-    }
-}

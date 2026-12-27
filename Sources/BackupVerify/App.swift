@@ -29,10 +29,13 @@ private struct StatusIcon: View {
 @MainActor
 final class AppDelegate: NSObject, NSApplicationDelegate {
     let model = Model()
-    private var window: NSWindow?
 
     func applicationDidFinishLaunching(_ notification: Notification) {
-        showWindow()
+        let start = { @MainActor [self] in
+            if Settings.shared.showWindow { showWindow() }
+            Updater.shared.checkIfDue()
+        }
+        if Settings.shared.showSplash { Windows.showSplash(then: start) } else { start() }
     }
 
     func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows: Bool) -> Bool {
@@ -41,15 +44,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     private func showWindow() {
-        if window == nil {
-            let window = NSWindow(contentViewController: NSHostingController(rootView: MenuView(model: model)))
-            window.title = "BackupVerify"
-            window.styleMask = [.titled, .closable]
-            window.isReleasedWhenClosed = false
-            window.center()
-            self.window = window
-        }
-        NSApp.activate(ignoringOtherApps: true)
-        window?.makeKeyAndOrderFront(nil)
+        Windows.show("main", title: "BackupVerify", MenuView(model: model))
     }
 }

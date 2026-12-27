@@ -23,12 +23,12 @@ public enum LatestBackup {
         try process.run()
         if finished.wait(timeout: .now() + timeout) == .timedOut {
             process.terminate()
-            throw Failure(message: "Das Backup-Laufwerk hat nicht rechtzeitig geantwortet.")
+            throw Failure(message: tr("Das Backup-Laufwerk hat nicht rechtzeitig geantwortet.", "The backup drive did not answer in time."))
         }
         let text = String(decoding: output.fileHandleForReading.readDataToEndOfFile(), as: UTF8.self)
         guard process.terminationStatus == 0, let url = path(in: text) else {
             let detail = text.trimmingCharacters(in: .whitespacesAndNewlines)
-            throw Failure(message: "Kein Backup-Stand gefunden. tmutil meldet: \(detail)")
+            throw Failure(message: tr("Kein Backup-Stand gefunden. tmutil meldet: \(detail)", "No backup found. tmutil says: \(detail)"))
         }
         return url
     }

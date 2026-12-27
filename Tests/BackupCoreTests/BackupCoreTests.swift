@@ -74,3 +74,19 @@ func findsFolderInSnapshot(prefix: String) throws {
     #expect(found?.resolvingSymlinksInPath().path == expected.resolvingSymlinksInPath().path)
     #expect(LatestBackup.locate(URL(fileURLWithPath: "/Users/test/Fehlt"), in: snapshot) == nil)
 }
+
+@Test func languageFollowsSystemUnlessChosen() {
+    #expect(AppLanguage.resolve(.system, preferred: ["de-DE", "en"]) == .de)
+    #expect(AppLanguage.resolve(.system, preferred: ["fr-FR"]) == .en)
+    #expect(AppLanguage.resolve(.de, preferred: ["en-US"]) == .de)
+}
+
+@Test func newerReleaseIsDetected() throws {
+    let json = #"{"tag_name": "v0.10.0", "html_url": "https://github.com/x/y/releases/tag/v0.10.0"}"#
+    let release = try JSONDecoder().decode(Release.self, from: Data(json.utf8))
+    #expect(release.isNewer(than: "0.9.0"))
+    #expect(!release.isNewer(than: "0.10.0"))
+    #expect(!release.isNewer(than: "1.0.0"))
+    #expect(!release.isNewer(than: "0.10"))
+    #expect(release.isNewer(than: "0.1"))
+}

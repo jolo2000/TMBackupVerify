@@ -35,15 +35,15 @@ struct Shots {
             configure(model)
             save(MenuView(model: model), title: "BackupVerify", to: "\(out)/\(name).png")
         }
-        let today = Destination(name: "Backup-Platte", lastBackup: Date(), usesAFP: false)
+        let today = Destination(name: tr("Backup-Platte", "Backup Disk"), lastBackup: Date(), usesAFP: false)
 
         shot("ok", destination: today)
-        shot("alt", destination: Destination(name: "Backup-Platte",
+        shot("alt", destination: Destination(name: tr("Backup-Platte", "Backup Disk"),
              lastBackup: Date() - 9 * 86_400, usesAFP: false))
-        shot("afp", destination: Destination(name: "Netzlaufwerk", lastBackup: Date(), usesAFP: true))
+        shot("afp", destination: Destination(name: tr("Netzlaufwerk", "Network Drive"), lastBackup: Date(), usesAFP: true))
         shot("laeuft", destination: today) {
             $0.checking = true
-            $0.progress = "Datei 7 von höchstens 20: Reiseplan.pdf"
+            $0.progress = tr("Datei 7 von höchstens 20: Reiseplan.pdf", "File 7 of at most 20: TravelPlan.pdf")
         }
         shot("ergebnis", destination: today) {
             var report = RestoreCheck.Report()
@@ -52,8 +52,10 @@ struct Shots {
             $0.report = report
         }
         shot("zugriff", destination: nil) {
-            $0.problem = "Time-Machine-Status nicht lesbar. Gib der App vollen Festplattenzugriff und starte sie neu."
+            $0.problem = tr("Time-Machine-Status nicht lesbar. Gib der App vollen Festplattenzugriff und starte sie neu.",
+                            "Cannot read the Time Machine status. Give the app Full Disk Access and restart it.")
         }
-        save(AboutView(), title: "Über BackupVerify", to: "\(out)/about.png")
+        save(SettingsView(), title: tr("Einstellungen", "Settings"), to: "\(out)/settings.png")
+        save(AboutView(), title: tr("Über BackupVerify", "About BackupVerify"), to: "\(out)/about.png")
     }
 }

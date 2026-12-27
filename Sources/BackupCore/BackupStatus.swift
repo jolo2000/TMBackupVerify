@@ -41,7 +41,7 @@ public enum TimeMachinePreferences {
         return entries.map { entry in
             let url = entry["NetworkURL"] as? String
             return Destination(
-                name: entry["LastKnownVolumeName"] as? String ?? "Unbenanntes Ziel",
+                name: entry["LastKnownVolumeName"] as? String ?? tr("Unbenanntes Ziel", "Unnamed destination"),
                 lastBackup: (entry["SnapshotDates"] as? [Date])?.max(),
                 usesAFP: url?.lowercased().hasPrefix("afp:") ?? false
             )

@@ -1,11 +1,10 @@
 import AppKit
 import BackupCore
+import Combine
 import UserNotifications
 
 @MainActor
 final class Model: ObservableObject {
-    static let maxDays = 3
-
     @Published var destinations: [Destination] = []
     @Published var problem: String?
     @Published var report: RestoreCheck.Report?
@@ -14,6 +13,7 @@ final class Model: ObservableObject {
     @Published var progress = ""
     private var check: Task<RestoreCheck.Report, Error>?
     private var warned = false
+    private var observer: AnyCancellable?
 
     var needsAttention: Bool {
         problem != nil || destinations.isEmpty || report?.failed.isEmpty == false
@@ -22,14 +22,21 @@ final class Model: ObservableObject {
 
     init() {
         refresh()
+        // Geänderte Warngrenze oder Sprache sofort übernehmen.
+        observer = Settings.shared.objectWillChange.sink { [weak self] _ in
+            Task { @MainActor in self?.refresh() }
+        }
         // Jede Stunde neu prüfen.
         Timer.scheduledTimer(withTimeInterval: 3600, repeats: true) { [weak self] _ in
-            Task { @MainActor in self?.refresh() }
+            Task { @MainActor in
+                self?.refresh()
+                Updater.shared.checkIfDue()
+            }
         }
     }
 
     func health(_ destination: Destination) -> Health {
-        Health.of(lastBackup: destination.lastBackup, now: Date(), maxDays: Self.maxDays)
+        Health.of(lastBackup: destination.lastBackup, now: Date(), maxDays: Settings.shared.maxDays)
     }
 
     private func isFresh(_ destination: Destination) -> Bool {
@@ -45,7 +52,8 @@ final class Model: ObservableObject {
             problem = nil
         } catch {
             destinations = []
-            problem = "Time-Machine-Status nicht lesbar. Gib der App vollen Festplattenzugriff und starte sie neu."
+            problem = tr("Time-Machine-Status nicht lesbar. Gib der App vollen Festplattenzugriff und starte sie neu.",
+                         "Cannot read the Time Machine status. Give the app Full Disk Access and restart it.")
         }
         warnIfNeeded()
     }
@@ -56,12 +64,13 @@ final class Model: ObservableObject {
         guard needsAttention else { warned = false; return }
         guard !warned else { return }
         warned = true
-        let text = problem ?? "Seit mehr als \(Self.maxDays) Tagen kein erfolgreiches Backup."
+        let text = problem ?? tr("Seit mehr als \(Settings.shared.maxDays) Tag(en) kein erfolgreiches Backup.",
+                                 "No successful backup for more than \(Settings.shared.maxDays) day(s).")
         Task {
             let center = UNUserNotificationCenter.current()
             guard (try? await center.requestAuthorization(options: [.alert, .sound])) == true else { return }
             let content = UNMutableNotificationContent()
-            content.title = "Backup prüfen"
+            content.title = tr("Backup prüfen", "Check your backup")
             content.body = text
             try? await center.add(UNNotificationRequest(identifier: "stale", content: content, trigger: nil))
         }
@@ -78,19 +87,19 @@ final class Model: ObservableObject {
         checking = true
         report = nil
         checkMessage = nil
-        progress = "Suche den neuesten Backup-Stand …"
+        progress = tr("Suche den neuesten Backup-Stand …", "Looking for the latest backup …")
         let status: @Sendable (String) -> Void = { text in
             Task { @MainActor [weak self] in self?.show(text) }
         }
         let task = Task.detached { () throws -> RestoreCheck.Report in
             let snapshot = try LatestBackup.mount()
             guard let backup = LatestBackup.locate(folder, in: snapshot) else {
-                throw LatestBackup.Failure(message: "Der Ordner ist im neuesten Backup nicht zu finden.")
+                throw LatestBackup.Failure(message: tr("Der Ordner ist im neuesten Backup nicht zu finden.", "The folder is not in the latest backup."))
             }
-            status("Wähle Dateien aus …")
+            status(tr("Wähle Dateien aus …", "Choosing files …"))
             return RestoreCheck.run(backup: backup, original: folder) { done, total, path in
                 let name = (path as NSString).lastPathComponent
-                status("Datei \(done) von höchstens \(total): \(name)")
+                status(tr("Datei \(done) von höchstens \(total): \(name)", "File \(done) of at most \(total): \(name)"))
             }
         }
         check = task
@@ -111,13 +120,13 @@ final class Model: ObservableObject {
     /// Wirkt nach der gerade laufenden Datei.
     func cancelRestoreCheck() {
         check?.cancel()
-        progress = "Wird abgebrochen …"
+        progress = tr("Wird abgebrochen …", "Cancelling …")
     }
 
     private func chooseFolder() -> URL? {
         NSApp.activate(ignoringOtherApps: true)
         let panel = NSOpenPanel()
-        panel.message = "Welchen Ordner auf deinem Mac soll der Test prüfen?"
+        panel.message = tr("Welchen Ordner auf deinem Mac soll der Test prüfen?", "Which folder on your Mac should be tested?")
         panel.directoryURL = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first
         panel.canChooseDirectories = true
         panel.canChooseFiles = false

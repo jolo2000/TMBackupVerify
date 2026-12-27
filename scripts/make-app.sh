@@ -2,11 +2,21 @@
 # Baut aus dem Swift-Paket eine startbare BackupVerify.app im Ordner build/.
 set -eu
 cd "$(dirname "$0")/.."
-swift build -c release
-APP=build/BackupVerify.app
+# Für die Weitergabe: DIST=1 baut für Apple Silicon und Intel, signiert anonym
+# und lässt keine Pfade des Build-Rechners im Programm.
+if [ -n "${DIST:-}" ]; then
+  APP=build/dist/BackupVerify.app
+  set -- --arch arm64 --arch x86_64 --scratch-path .build/dist \
+    -Xswiftc -file-prefix-map -Xswiftc "$PWD=." -Xswiftc -gnone
+else
+  APP=build/BackupVerify.app
+  set --
+fi
+swift build -c release "$@"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 cp Resources/AppIcon.icns LICENSE "$APP/Contents/Resources/"
-cp "$(swift build -c release --show-bin-path)/BackupVerify" "$APP/Contents/MacOS/"
+cp "$(swift build -c release "$@" --show-bin-path)/BackupVerify" "$APP/Contents/MacOS/"
+[ -z "${DIST:-}" ] || strip -S -x "$APP/Contents/MacOS/BackupVerify"
 cat > "$APP/Contents/Info.plist" <<PLIST
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
@@ -24,6 +34,8 @@ cat > "$APP/Contents/Info.plist" <<PLIST
 </dict></plist>
 PLIST
 # Mit einem Entwicklerzertifikat bleibt der Festplattenzugriff nach Neubauten erhalten.
-ID=$(security find-identity -v -p codesigning | awk '/Apple Development/ {print $2; exit}')
+# Nicht für DIST: Das Zertifikat enthält Name bzw. Adresse des Entwicklers.
+ID=""
+[ -n "${DIST:-}" ] || ID=$(security find-identity -v -p codesigning | awk '/Apple Development/ {print $2; exit}')
 codesign --force --sign "${ID:--}" "$APP"
 echo "Fertig: $APP"

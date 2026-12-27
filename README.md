@@ -10,6 +10,17 @@ BackupVerify ist eine kleine Mac-App, die auf **Time Machine** aufpasst. Sie zei
 
 ![Ergebnis eines Tests, mit Beispieldaten](docs/ergebnis.png)
 
+## Download
+
+**[BackupVerify-0.1.0.dmg herunterladen](https://github.com/jolo2000/backup-verify/releases/latest/download/BackupVerify-0.1.0.dmg)** (macOS 14 oder neuer, Apple Silicon und Intel)
+
+1. DMG öffnen und BackupVerify in den Ordner **Programme** ziehen.
+2. App starten. macOS blockiert sie zunächst, weil sie **nicht von Apple notarisiert** ist.
+3. Systemeinstellungen → Datenschutz & Sicherheit, dort bei BackupVerify auf **Dennoch öffnen** klicken. (Bei macOS 14: Rechtsklick auf die App → Öffnen.)
+4. Festplattenvollzugriff erteilen (siehe unten) und die App neu starten.
+
+Nach einem Update muss der Festplattenvollzugriff eventuell neu erteilt werden.
+
 ## Funktionen
 
 - **Status:** Backup-Ziel und Alter des letzten Backups
@@ -38,6 +49,8 @@ Beim ersten Start braucht die App **Festplattenvollzugriff**: Systemeinstellunge
 Ist die Menüleiste voll (Notch), blendet macOS das Symbol aus. Ein Doppelklick auf die App öffnet dann ihr Fenster.
 
 Die App ist nicht notarisiert. Ohne Apple-Entwicklerzertifikat wird sie nur lokal signiert, dann muss man den Zugriff nach einem Neubau eventuell erneut erteilen.
+
+Das DMG zum Weitergeben baut `./scripts/make-dmg.sh`.
 
 ## Grenzen
 

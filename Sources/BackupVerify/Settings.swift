@@ -18,7 +18,7 @@ final class Settings: ObservableObject {
 
     private init() {
         store.register(defaults: ["maxDays": 3, "showSplash": true, "showWindow": true])
-        language = store.string(forKey: AppLanguage.key).flatMap(AppLanguage.init) ?? .system
+        language = store.string(forKey: AppLanguage.key).flatMap(AppLanguage.init) ?? AppLanguage.standard
         maxDays = max(1, store.integer(forKey: "maxDays"))
         showSplash = store.bool(forKey: "showSplash")
         showWindow = store.bool(forKey: "showWindow")

@@ -14,7 +14,7 @@ https://github.com/user-attachments/assets/8d1bb6dd-c850-455c-9d56-f59215cf5f8c
 
 Auch auf der [Video-Seite](https://jolo2000.github.io/backup-verify/).
 
-![Ergebnis eines Tests, mit Beispieldaten](docs/ergebnis.png)
+![Test result, example data](docs/ergebnis.png)
 
 ## Download
 
@@ -34,13 +34,13 @@ Nach einem Update muss der Festplattenvollzugriff eventuell neu erteilt werden.
 - **macOS 27:** Hinweis bei Zielen mit dem alten AFP-Protokoll (z. B. Time Capsule)
 - **Wiederherstellung testen:** Du wählst einen Ordner. Die App sucht den neuesten Backup-Stand, liest bis zu 20 Dateien und vergleicht sie per SHA-256 mit den Originalen
 - Fortschrittsanzeige und Abbrechen
-- **Deutsch und Englisch**, nach Systemsprache oder frei wählbar
+- **Englisch und Deutsch:** Standard ist Englisch, in den Einstellungen auf Deutsch oder Systemsprache umstellbar
 - **Einstellungen:** Sprache, Warngrenze, Start beim Anmelden, Startbildschirm, Fenster beim Start
 - **Hilfe** in der App und ein Startbildschirm
 - **Nach Updates suchen:** auf Knopfdruck oder, wenn eingeschaltet, täglich. Nur dafür fragt die App bei github.com an
 - **Über-Fenster** mit Version und Lizenz
 
-<img src="docs/settings.png" width="360" alt="Einstellungen"> <img src="docs/about.png" width="360" alt="Über-Fenster">
+<img src="docs/settings.png" width="360" alt="Settings"> <img src="docs/about.png" width="360" alt="About window">
 
 ## Bauen und starten
 

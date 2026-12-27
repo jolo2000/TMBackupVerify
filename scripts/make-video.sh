@@ -19,9 +19,9 @@ for L in de en; do
   mkdir "$W/$L"
   DYLD_LIBRARY_PATH="$W" "$W/Shots.app/Contents/MacOS/BackupVerify" "$W/$L" -language $L
 done
-cp "$W/de/ergebnis.png" docs/ergebnis.png
-cp "$W/de/about.png" docs/about.png
-cp "$W/de/settings.png" docs/settings.png
+cp "$W/en/ergebnis.png" docs/ergebnis.png
+cp "$W/en/about.png" docs/about.png
+cp "$W/en/settings.png" docs/settings.png
 # Das Video nur, wenn Kokoro angegeben ist (siehe scripts/video.py).
 if [ -n "${TTS_PYTHON:-}" ] && [ -n "${TTS_MODEL:-}" ]; then
   python3 scripts/video.py "$W" docs/explainer-en.mp4

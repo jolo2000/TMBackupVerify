@@ -76,6 +76,7 @@ func findsFolderInSnapshot(prefix: String) throws {
 }
 
 @Test func languageFollowsSystemUnlessChosen() {
+    #expect(AppLanguage.standard == .en)
     #expect(AppLanguage.resolve(.system, preferred: ["de-DE", "en"]) == .de)
     #expect(AppLanguage.resolve(.system, preferred: ["fr-FR"]) == .en)
     #expect(AppLanguage.resolve(.de, preferred: ["en-US"]) == .de)

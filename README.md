@@ -8,7 +8,7 @@ TMBackupVerify is a small Mac app that keeps an eye on **Time Machine**. It show
 
 **Explainer video** (under a minute)
 
-https://github.com/user-attachments/assets/8d1bb6dd-c850-455c-9d56-f59215cf5f8c
+https://github.com/user-attachments/assets/99289246-45be-43a2-97b0-57faeccd86f9
 
 Also on the [video page](https://jolo2000.github.io/TimemachineTMBackupVerify/).
 

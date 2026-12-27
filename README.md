@@ -8,7 +8,9 @@ BackupVerify ist eine kleine Mac-App, die auf **Time Machine** aufpasst. Sie zei
 
 *English: BackupVerify is a small Mac app that checks your Time Machine backups. The interface is available in English and German.*
 
-▶️ Erklärvideo, knapp eine Minute: **[English](docs/explainer-en.mp4)** · **[Deutsch](docs/erklaervideo.mp4)**
+▶️ **[Erklärvideos ansehen / Watch the videos](https://jolo2000.github.io/backup-verify/)** (Deutsch und English, je knapp eine Minute)
+
+[<img src="docs/video-preview.png" width="640" alt="Video abspielen">](https://jolo2000.github.io/backup-verify/)
 
 ![Ergebnis eines Tests, mit Beispieldaten](docs/ergebnis.png)
 
